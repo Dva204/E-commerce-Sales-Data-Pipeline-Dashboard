@@ -1,0 +1,3 @@
+# Docker Compose configuration for Olist Data Pipeline
+services: {}
+
