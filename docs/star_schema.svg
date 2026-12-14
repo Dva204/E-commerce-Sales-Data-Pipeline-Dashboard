@@ -1,0 +1,350 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 865" width="1280" height="865" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrow-dim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arrow-fact" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1280" height="865" rx="14" fill="#F8FAFC"/>
+  <rect x="1" y="1" width="1278" height="863" rx="14" fill="none" stroke="#E2E8F0" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="40" y="44" font-size="23" font-weight="700" fill="#0F172A">Olist E-Commerce — Star Schema</text>
+  <text x="40" y="68" font-size="13" fill="#64748B">PostgreSQL Data Warehouse • Nguồn: sql/01_star_schema.sql</text>
+
+  <!-- Legend -->
+  <g transform="translate(780, 26)">
+    <rect x="0" y="0" width="104" height="28" rx="6" fill="#EFF6FF" stroke="#BFDBFE"/>
+    <circle cx="15" cy="14" r="5" fill="#1D4ED8"/>
+    <text x="27" y="18" font-size="12" font-weight="600" fill="#1E3A8A">Fact Table</text>
+
+    <rect x="114" y="0" width="134" height="28" rx="6" fill="#F0FDFA" stroke="#99F6E4"/>
+    <circle cx="129" cy="14" r="5" fill="#0F766E"/>
+    <text x="141" y="18" font-size="12" font-weight="600" fill="#115E59">Dimension Table</text>
+
+    <rect x="258" y="0" width="96" height="28" rx="6" fill="#FEF3C7" stroke="#FDE68A"/>
+    <text x="268" y="18" font-size="11" font-weight="700" fill="#B45309">PK</text>
+    <text x="289" y="18" font-size="11" fill="#78350F">Khóa chính</text>
+
+    <rect x="364" y="0" width="96" height="28" rx="6" fill="#E0F2FE" stroke="#BAE6FD"/>
+    <text x="374" y="18" font-size="11" font-weight="700" fill="#0369A1">FK</text>
+    <text x="395" y="18" font-size="11" fill="#0C4A6E">Khóa ngoại</text>
+  </g>
+
+  <!-- ==================== RELATIONSHIPS ==================== -->
+  <!-- dim_product (1) -> fact_order_items (N) -->
+  <path d="M 330 163 L 395 163 L 395 219 L 460 219" fill="none" stroke="#0F766E" stroke-width="2" marker-end="url(#arrow-dim)"/>
+  <text x="340" y="155" font-size="11" font-weight="700" fill="#0F766E">1</text>
+  <text x="444" y="211" font-size="11" font-weight="700" fill="#0F766E">N</text>
+
+  <!-- dim_customer (1) -> fact_order_items (N) -->
+  <path d="M 330 413 L 395 413 L 395 275 L 460 275" fill="none" stroke="#0F766E" stroke-width="2" marker-end="url(#arrow-dim)"/>
+  <text x="340" y="405" font-size="11" font-weight="700" fill="#0F766E">1</text>
+  <text x="444" y="267" font-size="11" font-weight="700" fill="#0F766E">N</text>
+
+  <!-- dim_seller (1) -> fact_order_items (N) -->
+  <path d="M 950 163 L 885 163 L 885 247 L 820 247" fill="none" stroke="#0F766E" stroke-width="2" marker-end="url(#arrow-dim)"/>
+  <text x="935" y="155" font-size="11" font-weight="700" fill="#0F766E">1</text>
+  <text x="828" y="239" font-size="11" font-weight="700" fill="#0F766E">N</text>
+
+  <!-- dim_date (1) -> fact_order_items (N) [purchase/delivered/estimated_date] -->
+  <path d="M 950 413 L 885 413 L 885 303 L 820 303" fill="none" stroke="#0F766E" stroke-width="2" marker-end="url(#arrow-dim)"/>
+  <path d="M 885 331 L 820 331" fill="none" stroke="#0F766E" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow-dim)"/>
+  <path d="M 885 359 L 820 359" fill="none" stroke="#0F766E" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow-dim)"/>
+  <text x="935" y="405" font-size="11" font-weight="700" fill="#0F766E">1</text>
+  <text x="828" y="295" font-size="11" font-weight="700" fill="#0F766E">N</text>
+
+  <!-- dim_date (1) -> fact_reviews (N) [review_date] -->
+  <path d="M 1095 547 L 1095 725 L 1060 725" fill="none" stroke="#0F766E" stroke-width="2" marker-end="url(#arrow-dim)"/>
+  <text x="1104" y="563" font-size="11" font-weight="700" fill="#0F766E">1</text>
+  <text x="1066" y="717" font-size="11" font-weight="700" fill="#0F766E">N</text>
+
+  <!-- fact_order_items <-> fact_payments (shared order_id) -->
+  <path d="M 555 553 L 555 584 L 360 584 L 360 615" fill="none" stroke="#64748B" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arrow-fact)"/>
+  <rect x="408" y="572" width="102" height="22" rx="4" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="459" y="587" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">order_id (N:N)</text>
+
+  <!-- fact_order_items <-> fact_reviews (shared order_id) -->
+  <path d="M 725 553 L 725 584 L 890 584 L 890 615" fill="none" stroke="#64748B" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arrow-fact)"/>
+  <rect x="758" y="572" width="100" height="22" rx="4" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="808" y="587" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">order_id (N:1)</text>
+
+  <!-- ==================== DIMENSION: dim_product (Top-Left) ==================== -->
+  <g transform="translate(40, 105)" filter="url(#shadow)">
+    <rect width="290" height="192" rx="10" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.5"/>
+    <path d="M 0 10 Q 0 0 10 0 L 280 0 Q 290 0 290 10 L 290 40 L 0 40 Z" fill="#0F766E"/>
+    <text x="14" y="25" font-size="14" font-weight="700" fill="#FFFFFF">dim_product</text>
+    <text x="276" y="24" text-anchor="end" font-size="11" fill="#CCFBF1">DIM</text>
+
+    <!-- Rows -->
+    <g font-size="12.5" fill="#1E293B">
+      <rect x="12" y="48" width="26" height="18" rx="4" fill="#FEF3C7"/>
+      <text x="25" y="61" text-anchor="middle" font-size="10" font-weight="700" fill="#B45309">PK</text>
+      <text x="46" y="61" font-weight="600">product_id</text>
+      <text x="276" y="61" text-anchor="end" font-size="11" fill="#64748B">text</text>
+
+      <line x1="12" y1="73" x2="278" y2="73" stroke="#F1F5F9"/>
+      <text x="46" y="89">category_en</text>
+      <text x="276" y="89" text-anchor="end" font-size="11" fill="#64748B">text</text>
+
+      <line x1="12" y1="101" x2="278" y2="101" stroke="#F1F5F9"/>
+      <text x="46" y="117">category_vi</text>
+      <text x="276" y="117" text-anchor="end" font-size="11" fill="#64748B">text</text>
+
+      <line x1="12" y1="129" x2="278" y2="129" stroke="#F1F5F9"/>
+      <text x="46" y="145">weight_g</text>
+      <text x="276" y="145" text-anchor="end" font-size="11" fill="#64748B">numeric</text>
+
+      <line x1="12" y1="157" x2="278" y2="157" stroke="#F1F5F9"/>
+      <text x="46" y="173">photos_qty</text>
+      <text x="276" y="173" text-anchor="end" font-size="11" fill="#64748B">numeric</text>
+    </g>
+  </g>
+
+  <!-- ==================== DIMENSION: dim_customer (Bottom-Left) ==================== -->
+  <g transform="translate(40, 355)" filter="url(#shadow)">
+    <rect width="290" height="164" rx="10" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.5"/>
+    <path d="M 0 10 Q 0 0 10 0 L 280 0 Q 290 0 290 10 L 290 40 L 0 40 Z" fill="#0F766E"/>
+    <text x="14" y="25" font-size="14" font-weight="700" fill="#FFFFFF">dim_customer</text>
+    <text x="276" y="24" text-anchor="end" font-size="11" fill="#CCFBF1">DIM</text>
+
+    <g font-size="12.5" fill="#1E293B">
+      <rect x="12" y="48" width="26" height="18" rx="4" fill="#FEF3C7"/>
+      <text x="25" y="61" text-anchor="middle" font-size="10" font-weight="700" fill="#B45309">PK</text>
+      <text x="46" y="61" font-weight="600">customer_id</text>
+      <text x="276" y="61" text-anchor="end" font-size="11" fill="#64748B">text</text>
+
+      <line x1="12" y1="73" x2="278" y2="73" stroke="#F1F5F9"/>
+      <text x="46" y="89">customer_unique_id</text>
+      <text x="276" y="89" text-anchor="end" font-size="11" fill="#64748B">text</text>
+
+      <line x1="12" y1="101" x2="278" y2="101" stroke="#F1F5F9"/>
+      <text x="46" y="117">city</text>
+      <text x="276" y="117" text-anchor="end" font-size="11" fill="#64748B">text</text>
+
+      <line x1="12" y1="129" x2="278" y2="129" stroke="#F1F5F9"/>
+      <text x="46" y="145">state</text>
+      <text x="276" y="145" text-anchor="end" font-size="11" fill="#64748B">text</text>
+    </g>
+  </g>
+
+  <!-- ==================== DIMENSION: dim_seller (Top-Right) ==================== -->
+  <g transform="translate(950, 105)" filter="url(#shadow)">
+    <rect width="290" height="136" rx="10" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.5"/>
+    <path d="M 0 10 Q 0 0 10 0 L 280 0 Q 290 0 290 10 L 290 40 L 0 40 Z" fill="#0F766E"/>
+    <text x="14" y="25" font-size="14" font-weight="700" fill="#FFFFFF">dim_seller</text>
+    <text x="276" y="24" text-anchor="end" font-size="11" fill="#CCFBF1">DIM</text>
+
+    <g font-size="12.5" fill="#1E293B">
+      <rect x="12" y="48" width="26" height="18" rx="4" fill="#FEF3C7"/>
+      <text x="25" y="61" text-anchor="middle" font-size="10" font-weight="700" fill="#B45309">PK</text>
+      <text x="46" y="61" font-weight="600">seller_id</text>
+      <text x="276" y="61" text-anchor="end" font-size="11" fill="#64748B">text</text>
+
+      <line x1="12" y1="73" x2="278" y2="73" stroke="#F1F5F9"/>
+      <text x="46" y="89">city</text>
+      <text x="276" y="89" text-anchor="end" font-size="11" fill="#64748B">text</text>
+
+      <line x1="12" y1="101" x2="278" y2="101" stroke="#F1F5F9"/>
+      <text x="46" y="117">state</text>
+      <text x="276" y="117" text-anchor="end" font-size="11" fill="#64748B">text</text>
+    </g>
+  </g>
+
+  <!-- ==================== DIMENSION: dim_date (Bottom-Right) ==================== -->
+  <g transform="translate(950, 355)" filter="url(#shadow)">
+    <rect width="290" height="192" rx="10" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.5"/>
+    <path d="M 0 10 Q 0 0 10 0 L 280 0 Q 290 0 290 10 L 290 40 L 0 40 Z" fill="#0F766E"/>
+    <text x="14" y="25" font-size="14" font-weight="700" fill="#FFFFFF">dim_date</text>
+    <text x="276" y="24" text-anchor="end" font-size="11" fill="#CCFBF1">DIM (2016–2018)</text>
+
+    <g font-size="12.5" fill="#1E293B">
+      <rect x="12" y="48" width="26" height="18" rx="4" fill="#FEF3C7"/>
+      <text x="25" y="61" text-anchor="middle" font-size="10" font-weight="700" fill="#B45309">PK</text>
+      <text x="46" y="61" font-weight="600">date_id</text>
+      <text x="276" y="61" text-anchor="end" font-size="11" fill="#64748B">date</text>
+
+      <line x1="12" y1="73" x2="278" y2="73" stroke="#F1F5F9"/>
+      <text x="46" y="89">year</text>
+      <text x="276" y="89" text-anchor="end" font-size="11" fill="#64748B">int</text>
+
+      <line x1="12" y1="101" x2="278" y2="101" stroke="#F1F5F9"/>
+      <text x="46" y="117">month</text>
+      <text x="276" y="117" text-anchor="end" font-size="11" fill="#64748B">int</text>
+
+      <line x1="12" y1="129" x2="278" y2="129" stroke="#F1F5F9"/>
+      <text x="46" y="145">year_month</text>
+      <text x="276" y="145" text-anchor="end" font-size="11" fill="#64748B">text</text>
+
+      <line x1="12" y1="157" x2="278" y2="157" stroke="#F1F5F9"/>
+      <text x="46" y="173">day_of_week</text>
+      <text x="276" y="173" text-anchor="end" font-size="11" fill="#64748B">int</text>
+    </g>
+  </g>
+
+  <!-- ==================== CENTER FACT: fact_order_items ==================== -->
+  <g transform="translate(460, 105)" filter="url(#shadow)">
+    <rect width="360" height="448" rx="10" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2"/>
+    <path d="M 0 10 Q 0 0 10 0 L 350 0 Q 360 0 360 10 L 360 44 L 0 44 Z" fill="#1D4ED8"/>
+    <text x="14" y="22" font-size="14.5" font-weight="700" fill="#FFFFFF">fact_order_items</text>
+    <text x="14" y="37" font-size="10.5" fill="#DBEAFE">Grain: 1 dòng / sản phẩm / đơn hàng</text>
+    <text x="346" y="25" text-anchor="end" font-size="11" font-weight="600" fill="#BFDBFE">FACT</text>
+
+    <g font-size="12.5" fill="#1E293B">
+      <!-- row 0: order_id -->
+      <rect x="12" y="51" width="26" height="18" rx="4" fill="#FEF3C7"/>
+      <text x="25" y="64" text-anchor="middle" font-size="10" font-weight="700" fill="#B45309">PK</text>
+      <text x="46" y="64" font-weight="600">order_id</text>
+      <text x="346" y="64" text-anchor="end" font-size="11" fill="#64748B">text</text>
+
+      <!-- row 1: order_item_id -->
+      <line x1="12" y1="75" x2="348" y2="75" stroke="#F1F5F9"/>
+      <rect x="12" y="79" width="26" height="18" rx="4" fill="#FEF3C7"/>
+      <text x="25" y="92" text-anchor="middle" font-size="10" font-weight="700" fill="#B45309">PK</text>
+      <text x="46" y="92" font-weight="600">order_item_id</text>
+      <text x="346" y="92" text-anchor="end" font-size="11" fill="#64748B">int</text>
+
+      <!-- row 2: product_id (y center = 114 -> global 219) -->
+      <line x1="12" y1="103" x2="348" y2="103" stroke="#F1F5F9"/>
+      <rect x="12" y="107" width="26" height="18" rx="4" fill="#E0F2FE"/>
+      <text x="25" y="120" text-anchor="middle" font-size="10" font-weight="700" fill="#0369A1">FK</text>
+      <text x="46" y="120">product_id</text>
+      <text x="346" y="120" text-anchor="end" font-size="11" fill="#64748B">text</text>
+
+      <!-- row 3: seller_id (y center = 142 -> global 247) -->
+      <line x1="12" y1="131" x2="348" y2="131" stroke="#F1F5F9"/>
+      <rect x="12" y="135" width="26" height="18" rx="4" fill="#E0F2FE"/>
+      <text x="25" y="148" text-anchor="middle" font-size="10" font-weight="700" fill="#0369A1">FK</text>
+      <text x="46" y="148">seller_id</text>
+      <text x="346" y="148" text-anchor="end" font-size="11" fill="#64748B">text</text>
+
+      <!-- row 4: customer_id (y center = 170 -> global 275) -->
+      <line x1="12" y1="159" x2="348" y2="159" stroke="#F1F5F9"/>
+      <rect x="12" y="163" width="26" height="18" rx="4" fill="#E0F2FE"/>
+      <text x="25" y="176" text-anchor="middle" font-size="10" font-weight="700" fill="#0369A1">FK</text>
+      <text x="46" y="176">customer_id</text>
+      <text x="346" y="176" text-anchor="end" font-size="11" fill="#64748B">text</text>
+
+      <!-- row 5: purchase_date (y center = 198 -> global 303) -->
+      <line x1="12" y1="187" x2="348" y2="187" stroke="#F1F5F9"/>
+      <rect x="12" y="191" width="26" height="18" rx="4" fill="#E0F2FE"/>
+      <text x="25" y="204" text-anchor="middle" font-size="10" font-weight="700" fill="#0369A1">FK</text>
+      <text x="46" y="204">purchase_date</text>
+      <text x="346" y="204" text-anchor="end" font-size="11" fill="#64748B">date</text>
+
+      <!-- row 6: delivered_date (y center = 226 -> global 331) -->
+      <line x1="12" y1="215" x2="348" y2="215" stroke="#F1F5F9"/>
+      <rect x="12" y="219" width="26" height="18" rx="4" fill="#E0F2FE"/>
+      <text x="25" y="232" text-anchor="middle" font-size="10" font-weight="700" fill="#0369A1">FK</text>
+      <text x="46" y="232">delivered_date</text>
+      <text x="346" y="232" text-anchor="end" font-size="11" fill="#64748B">date</text>
+
+      <!-- row 7: estimated_date (y center = 254 -> global 359) -->
+      <line x1="12" y1="243" x2="348" y2="243" stroke="#F1F5F9"/>
+      <rect x="12" y="247" width="26" height="18" rx="4" fill="#E0F2FE"/>
+      <text x="25" y="260" text-anchor="middle" font-size="10" font-weight="700" fill="#0369A1">FK</text>
+      <text x="46" y="260">estimated_date</text>
+      <text x="346" y="260" text-anchor="end" font-size="11" fill="#64748B">date</text>
+
+      <!-- row 8: order_status -->
+      <line x1="12" y1="271" x2="348" y2="271" stroke="#E2E8F0"/>
+      <text x="46" y="288">order_status</text>
+      <text x="346" y="288" text-anchor="end" font-size="11" fill="#64748B">text</text>
+
+      <!-- row 9: order_status_vi -->
+      <line x1="12" y1="299" x2="348" y2="299" stroke="#F1F5F9"/>
+      <text x="46" y="316">order_status_vi</text>
+      <text x="346" y="316" text-anchor="end" font-size="11" fill="#64748B">text</text>
+
+      <!-- row 10: price -->
+      <line x1="12" y1="327" x2="348" y2="327" stroke="#F1F5F9"/>
+      <text x="46" y="344">price</text>
+      <text x="346" y="344" text-anchor="end" font-size="11" fill="#64748B">numeric</text>
+
+      <!-- row 11: freight_value -->
+      <line x1="12" y1="355" x2="348" y2="355" stroke="#F1F5F9"/>
+      <text x="46" y="372">freight_value</text>
+      <text x="346" y="372" text-anchor="end" font-size="11" fill="#64748B">numeric</text>
+
+      <!-- row 12: delivery_days -->
+      <line x1="12" y1="383" x2="348" y2="383" stroke="#F1F5F9"/>
+      <text x="46" y="400">delivery_days</text>
+      <text x="346" y="400" text-anchor="end" font-size="11" fill="#64748B">int</text>
+
+      <!-- row 13: is_late -->
+      <line x1="12" y1="411" x2="348" y2="411" stroke="#F1F5F9"/>
+      <text x="46" y="428">is_late</text>
+      <text x="346" y="428" text-anchor="end" font-size="11" fill="#64748B">boolean</text>
+    </g>
+  </g>
+
+  <!-- ==================== FACT: fact_payments (Bottom-Left) ==================== -->
+  <g transform="translate(180, 615)" filter="url(#shadow)">
+    <rect width="360" height="220" rx="10" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.5"/>
+    <path d="M 0 10 Q 0 0 10 0 L 350 0 Q 360 0 360 10 L 360 40 L 0 40 Z" fill="#2563EB"/>
+    <text x="14" y="25" font-size="14" font-weight="700" fill="#FFFFFF">fact_payments</text>
+    <text x="346" y="24" text-anchor="end" font-size="11" fill="#DBEAFE">FACT</text>
+
+    <g font-size="12.5" fill="#1E293B">
+      <rect x="12" y="48" width="26" height="18" rx="4" fill="#FEF3C7"/>
+      <text x="25" y="61" text-anchor="middle" font-size="10" font-weight="700" fill="#B45309">PK</text>
+      <text x="46" y="61" font-weight="600">order_id</text>
+      <text x="346" y="61" text-anchor="end" font-size="11" fill="#64748B">text</text>
+
+      <line x1="12" y1="73" x2="348" y2="73" stroke="#F1F5F9"/>
+      <rect x="12" y="76" width="26" height="18" rx="4" fill="#FEF3C7"/>
+      <text x="25" y="89" text-anchor="middle" font-size="10" font-weight="700" fill="#B45309">PK</text>
+      <text x="46" y="89" font-weight="600">payment_sequential</text>
+      <text x="346" y="89" text-anchor="end" font-size="11" fill="#64748B">int</text>
+
+      <line x1="12" y1="101" x2="348" y2="101" stroke="#F1F5F9"/>
+      <text x="46" y="117">payment_type</text>
+      <text x="346" y="117" text-anchor="end" font-size="11" fill="#64748B">text</text>
+
+      <line x1="12" y1="129" x2="348" y2="129" stroke="#F1F5F9"/>
+      <text x="46" y="145">payment_type_vi</text>
+      <text x="346" y="145" text-anchor="end" font-size="11" fill="#64748B">text</text>
+
+      <line x1="12" y1="157" x2="348" y2="157" stroke="#F1F5F9"/>
+      <text x="46" y="173">payment_installments</text>
+      <text x="346" y="173" text-anchor="end" font-size="11" fill="#64748B">int</text>
+
+      <line x1="12" y1="185" x2="348" y2="185" stroke="#F1F5F9"/>
+      <text x="46" y="201">payment_value</text>
+      <text x="346" y="201" text-anchor="end" font-size="11" fill="#64748B">numeric</text>
+    </g>
+  </g>
+
+  <!-- ==================== FACT: fact_reviews (Bottom-Right) ==================== -->
+  <g transform="translate(720, 615)" filter="url(#shadow)">
+    <rect width="340" height="140" rx="10" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.5"/>
+    <path d="M 0 10 Q 0 0 10 0 L 330 0 Q 340 0 340 10 L 340 40 L 0 40 Z" fill="#2563EB"/>
+    <text x="14" y="25" font-size="14" font-weight="700" fill="#FFFFFF">fact_reviews</text>
+    <text x="326" y="24" text-anchor="end" font-size="11" fill="#DBEAFE">FACT (Latest / Order)</text>
+
+    <g font-size="12.5" fill="#1E293B">
+      <rect x="12" y="48" width="26" height="18" rx="4" fill="#FEF3C7"/>
+      <text x="25" y="61" text-anchor="middle" font-size="10" font-weight="700" fill="#B45309">PK</text>
+      <text x="46" y="61" font-weight="600">order_id</text>
+      <text x="326" y="61" text-anchor="end" font-size="11" fill="#64748B">text</text>
+
+      <line x1="12" y1="73" x2="328" y2="73" stroke="#F1F5F9"/>
+      <text x="46" y="89">review_score</text>
+      <text x="326" y="89" text-anchor="end" font-size="11" fill="#64748B">int</text>
+
+      <!-- review_date y center = 110 -> global 725 -->
+      <line x1="12" y1="101" x2="328" y2="101" stroke="#F1F5F9"/>
+      <rect x="12" y="104" width="26" height="18" rx="4" fill="#E0F2FE"/>
+      <text x="25" y="117" text-anchor="middle" font-size="10" font-weight="700" fill="#0369A1">FK</text>
+      <text x="46" y="117">review_date</text>
+      <text x="326" y="117" text-anchor="end" font-size="11" fill="#64748B">date</text>
+    </g>
+  </g>
+</svg>
