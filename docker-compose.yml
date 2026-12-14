@@ -1,3 +1,15 @@
-# Docker Compose configuration for Olist Data Pipeline
-services: {}
+services:
+  db:
+    image: postgres:16
+    container_name: olist-db
+    environment:
+      POSTGRES_USER: olist
+      POSTGRES_PASSWORD: olist
+      POSTGRES_DB: olist
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
 
+volumes:
+  pgdata:
